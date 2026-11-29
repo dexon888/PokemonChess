@@ -1,4 +1,4 @@
-import type { Color, GameEvent } from "@pokemon-chess/engine";
+import { kingThreatened, type Color, type GameEvent, type GameState } from "@pokemon-chess/engine";
 import type { Sfx } from "./sfx";
 
 /** When a sound plays: with the move, when the hit lands, or after it for the game's end. */
@@ -46,4 +46,14 @@ export function soundsFor(events: GameEvent[], listener: Color | null): Cue[] {
     cues.push({ sfx: won ? "victory" : "defeat", at: "end" });
   }
   return cues;
+}
+
+/**
+ * Whether the king-threat music should play for this screen (R16): online, when *your* king can
+ * be captured (not 0×); in a hot-seat game, for the player whose turn it is, since they are the
+ * one at the board. Never once the game is over.
+ */
+export function threatCue(game: GameState, you: Color | null | undefined): boolean {
+  if (game.status.state !== "active") return false;
+  return kingThreatened(game, you ?? game.turn);
 }

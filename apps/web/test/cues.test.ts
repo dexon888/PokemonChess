@@ -10,7 +10,7 @@ import {
   type Role,
 } from "@pokemon-chess/engine";
 import { describe, expect, it } from "vitest";
-import { soundsFor } from "../src/audio/cues";
+import { soundsFor, threatCue } from "../src/audio/cues";
 
 const ROLE: Record<string, Role> = { K: "king", Q: "queen", R: "rook", P: "pawn" };
 const sq = parseSquare;
@@ -90,5 +90,34 @@ describe("soundsFor (PRD 7.1)", () => {
       { sfx: "victory", at: "end" },
     ]);
     expect(cues({}, { type: "agreeDraw" }, [], "white")).toEqual([]);
+  });
+});
+
+describe("threatCue (R16)", () => {
+  // White's rook on e2 can take Black's king on e8 (the e-file is open).
+  const threatened = (king = "bK") => game({ ...base, e8: king, e2: "wR" });
+
+  it("plays for you online when your king can be captured", () => {
+    expect(threatCue(threatened(), "black")).toBe(true);
+    expect(threatCue(threatened(), "white")).toBe(false);
+  });
+
+  it("stays silent when the only capture on the king would be 0×", () => {
+    expect(threatCue(threatened("bK:Ghost"), "black")).toBe(false);
+  });
+
+  it("in a hot-seat game, follows the player whose turn it is", () => {
+    const g = threatened();
+    expect(threatCue(g, null)).toBe(false); // White to move; White's king is safe
+    expect(threatCue({ ...g, turn: "black" }, undefined)).toBe(true);
+  });
+
+  it("never plays once the game is over", () => {
+    const over = applyAction(
+      threatened(),
+      { type: "resign", color: "white" },
+      createScriptedRng([]),
+    );
+    expect(threatCue(over.state, "black")).toBe(false);
   });
 });

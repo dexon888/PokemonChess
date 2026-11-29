@@ -49,6 +49,7 @@ function unlock() {
   master = ctx.createGain();
   master.connect(ctx.destination);
   void loadLocalFiles(ctx);
+  for (const cb of unlockListeners) cb();
 }
 
 if (typeof window !== "undefined") {
@@ -76,6 +77,24 @@ async function loadOne(audio: AudioContext, base: string): Promise<AudioBuffer |
     }
   }
   return null;
+}
+
+const unlockListeners = new Set<() => void>();
+
+/** The shared audio graph (null until the first user gesture). Music plays through it too. */
+export function sharedAudio(): { ctx: AudioContext; master: GainNode } | null {
+  return ctx && master ? { ctx, master } : null;
+}
+
+/** Runs `cb` once audio becomes available (after the first tap or key press). */
+export function onAudioUnlocked(cb: () => void): () => void {
+  unlockListeners.add(cb);
+  return () => unlockListeners.delete(cb);
+}
+
+/** Fetches a local file (D9) as decoded audio, or null when there is none. */
+export function loadLocalAudio(audio: AudioContext, base: string): Promise<AudioBuffer | null> {
+  return loadOne(audio, base);
 }
 
 /** Whether a local file (rather than the synthesized sound) will play for `name`. */

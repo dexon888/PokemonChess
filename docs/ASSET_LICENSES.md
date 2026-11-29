@@ -9,9 +9,10 @@ private play (D9) but is never committed: it stays in the gitignored `apps/web/p
 
 Record every third-party asset added to the repo here.
 
-| Asset                 | Source                                               | License                                          | Used for                          |
-| --------------------- | ---------------------------------------------------- | ------------------------------------------------ | --------------------------------- |
-| Species and type data | [@pkmn/dex](https://www.npmjs.com/package/@pkmn/dex) | MIT (code); game data © Nintendo et al.          | Roster build, type-chart tests    |
-| Sound effects         | Synthesized in code (`apps/web/src/audio/`)          | Original (this project)                          | Default battle sounds             |
-| Sound effects (local) | Owner-provided files in `apps/web/public/sfx/`       | © Nintendo et al.; private use, not in repo (D9) | Replace the defaults when present |
-| Music                 | _TBD: CC0 or commissioned_                           |                                                  |                                   |
+| Asset                 | Source                                                      | License                                          | Used for                          |
+| --------------------- | ----------------------------------------------------------- | ------------------------------------------------ | --------------------------------- |
+| Species and type data | [@pkmn/dex](https://www.npmjs.com/package/@pkmn/dex)        | MIT (code); game data © Nintendo et al.          | Roster build, type-chart tests    |
+| Sound effects         | Synthesized in code (`apps/web/src/audio/`)                 | Original (this project)                          | Default battle sounds             |
+| Sound effects (local) | Owner-provided files in `apps/web/public/sfx/`              | © Nintendo et al.; private use, not in repo (D9) | Replace the defaults when present |
+| Music                 | Synthesized in code (`apps/web/src/audio/music.ts`)         | Original (this project)                          | King-threat loop (R16)            |
+| Music (local)         | Owner-provided `king-threat` file in `apps/web/public/sfx/` | © Nintendo et al.; private use, not in repo (D9) | Replaces the loop when present    |

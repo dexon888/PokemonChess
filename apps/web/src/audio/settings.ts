@@ -1,15 +1,17 @@
 import { useSyncExternalStore } from "react";
 
-/** Per-device audio preferences (PRD 7.3). Music joins these with the king-threat step. */
+/** Per-device audio preferences (PRD 7.3). */
 export interface AudioSettings {
   /** Sound effects on or off. */
   sfx: boolean;
+  /** King-threat music (R16) on or off. */
+  music: boolean;
   /** Master volume, 0–1. */
   volume: number;
 }
 
 const KEY = "pc.audio";
-const DEFAULTS: AudioSettings = { sfx: true, volume: 0.6 };
+const DEFAULTS: AudioSettings = { sfx: true, music: true, volume: 0.6 };
 
 function read(): AudioSettings {
   try {
@@ -18,6 +20,7 @@ function read(): AudioSettings {
     const s = JSON.parse(raw) as Partial<AudioSettings>;
     return {
       sfx: typeof s.sfx === "boolean" ? s.sfx : DEFAULTS.sfx,
+      music: typeof s.music === "boolean" ? s.music : DEFAULTS.music,
       volume:
         typeof s.volume === "number" && s.volume >= 0 && s.volume <= 1 ? s.volume : DEFAULTS.volume,
     };
@@ -51,4 +54,10 @@ export function useAudioSettings(): AudioSettings {
     },
     () => current,
   );
+}
+
+/** Runs `cb` whenever a setting changes (for code outside React, like the music player). */
+export function onAudioSettingsChange(cb: () => void): () => void {
+  listeners.add(cb);
+  return () => listeners.delete(cb);
 }

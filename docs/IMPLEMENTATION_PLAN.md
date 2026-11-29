@@ -65,7 +65,8 @@ One small PR each, in order (PRD 6.2, 6.9, 7):
       timed to the attacker's arrival; off under reduced motion
 - [x] Sound effects and audio settings (PRD 7.1, 7.3, D9): moves, captures, 2×, ½×, crits, dodges,
       immunities, victory, defeat; sound on/off and volume, remembered per device
-- [ ] King-threat music (R16, PRD 7.2), with a music on/off setting
+- [x] King-threat music (R16, PRD 7.2), with a music on/off setting (synthesized loop, or a local
+      `king-threat` clip under D9)
 - [ ] Accessibility pass (PRD 6.9): static sprites under reduced motion, dialog focus, online
       move announcements, contrast and touch-target checks, labels
 

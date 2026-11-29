@@ -8,7 +8,7 @@ export function SoundControl() {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const root = useRef<HTMLDivElement>(null);
-  const muted = !s.sfx || s.volume === 0;
+  const muted = (!s.sfx && !s.music) || s.volume === 0;
 
   useEffect(() => {
     if (!open) return;
@@ -73,6 +73,21 @@ export function SoundControl() {
               className="h-5 w-5 accent-accent"
             />
           </label>
+          <label className="flex items-center justify-between gap-3 text-sm font-semibold">
+            <span>
+              King-threat music
+              <span className="block text-xs font-normal text-muted">
+                Plays while your king can be captured
+              </span>
+            </span>
+            <input
+              type="checkbox"
+              role="switch"
+              checked={s.music}
+              onChange={(e) => setAudioSettings({ music: e.target.checked })}
+              className="h-5 w-5 accent-accent"
+            />
+          </label>
           <label className="flex flex-col gap-2 text-sm font-semibold">
             <span className="flex justify-between">
               Volume <span className="text-muted">{Math.round(s.volume * 100)}%</span>
@@ -83,7 +98,7 @@ export function SoundControl() {
               max={100}
               step={5}
               value={Math.round(s.volume * 100)}
-              disabled={!s.sfx}
+              disabled={!s.sfx && !s.music}
               onChange={(e) => setAudioSettings({ volume: Number(e.target.value) / 100 })}
               onPointerUp={() => playSfx("capture")}
               onKeyUp={() => playSfx("capture")}

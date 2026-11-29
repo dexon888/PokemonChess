@@ -9,6 +9,8 @@ import {
   SelectedPanel,
   type Presence,
 } from "../components/Panels";
+import { threatCue } from "../audio/cues";
+import { setThreatMusic } from "../audio/music";
 import type { GameView } from "../game/useGameView";
 
 function useBoardSize() {
@@ -52,6 +54,11 @@ export function GameScreen({
   const [banner, setBanner] = useState(view.banner);
   useEffect(() => setBanner(view.banner), [view.banner]);
   const clearBanner = useCallback(() => setBanner(null), []);
+
+  // King-threat music (R16) follows the board; it stops when this screen goes away.
+  const threatened = threatCue(game, you);
+  useEffect(() => setThreatMusic(threatened), [threatened]);
+  useEffect(() => () => setThreatMusic(false), []);
 
   const bar = (color: Color) => (
     <PlayerBar
